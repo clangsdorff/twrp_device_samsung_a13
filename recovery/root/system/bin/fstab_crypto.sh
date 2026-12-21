@@ -12,16 +12,15 @@ if ! mountpoint -q /metadata 2>/dev/null; then
 fi
 
 has_key=0
-[ -e "${KEYDIR}/key/encrypted_key" ] && has_key=1
-
-is_a14=0
-if [ "${has_key}" = 1 ]; then
-    vendor_is_a14 && is_a14=1
-    # keep vendor unmounted if fstab_crypto mounted it
+supported=0
+if [ -e "${KEYDIR}/key/encrypted_key" ]; then
+    has_key=1
+    vendor_supported && supported=1
+    # the check may have mounted it, the recovery wants it unmounted
     umount /vendor 2>/dev/null
 fi
 
-if [ "${has_key}" = 1 ] && [ "${is_a14}" = 1 ]; then
+if [ "${supported}" = 1 ]; then
     opts="inlinecrypt"
     flags="fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=${KEYDIR}"
     awk -v o="${opts}" -v f="${flags}" '
@@ -29,9 +28,9 @@ if [ "${has_key}" = 1 ] && [ "${is_a14}" = 1 ]; then
         { print }
     ' "${FSTAB}" > /tmp/recovery.fstab.crypto
     cp /tmp/recovery.fstab.crypto "${FSTAB}"
-    echo "metadata encryption present and vendor is A14, /data flagged" > "${LOG}"
+    echo "metadata encryption present, /data flagged" > "${LOG}"
 elif [ "${has_key}" = 1 ]; then
-    echo "metadata key present but vendor is not A14, encryption disabled (fstab left plain)" > "${LOG}"
+    echo "metadata key present but the vendor is not supported, fstab left plain" > "${LOG}"
 else
     echo "no metadata key, fstab left plain" > "${LOG}"
 fi
