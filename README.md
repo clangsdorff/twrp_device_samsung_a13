@@ -1,7 +1,7 @@
 # TWRP device tree for Samsung Galaxy A13 (SM-A135F)
 
 TWRP 3.7.1 (`twrp-12.1`) device tree for the Galaxy A13 4G, built with
-[langsdorffkernel-a13](https://github.com/clangsdorff/langsdorffkernel-a13).
+[langsdorffkernel-a13](https://github.com/s5e3830-dev/langsdorffkernel-a13).
 
 | | |
 |---|---|
@@ -63,7 +63,7 @@ Builds run on GitHub Actions (`.github/workflows/build.yml`):
 ```bash
 repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
 repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync
-git clone https://github.com/clangsdorff/twrp_device_samsung_a13 device/samsung/a13
+git clone https://github.com/s5e3830-dev/twrp_device_samsung_a13 device/samsung/a13
 
 # boot.img and dtbo.img from langsdorff@a13-<ver>p.tar
 python3 device/samsung/a13/scripts/prepare_kernel.py \
